@@ -1,85 +1,61 @@
-<script setup>
-import { RouterLink, RouterView } from 'vue-router'
-import HelloWorld from './components/Home.vue/index.js'
-</script>
-
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-
+  <div class="container">
+    <header>
+      <h1> Huerto El Alba</h1>
       <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
+        <router-link to="/">Inicio</router-link> |
+        <router-link to="/catalog">Catálogo</router-link> |
+        <router-link to="/about">Acerca de</router-link> |
+        <router-link to="/acerca">(Alias /acerca)</router-link>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <RouterView />
+    <main>
+      <router-view />
+    </main>
+
+    <footer>
+      <p>Mini-SPA con Vue Router <br> NelDur *** 2026 </p>
+    </footer>
+  </div>
 </template>
 
 <style scoped>
+.container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background: #f5f7e9;
+  min-height: 100vh;
+}
 header {
-  line-height: 1.5;
-  max-height: 100vh;
-}
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-nav {
-  width: 100%;
-  font-size: 12px;
+  background: #4c6a3b;
+  color: white;
+  padding: 1rem;
+  border-radius: 12px;
   text-align: center;
-  margin-top: 2rem;
 }
-
-nav a.router-link-exact-active {
-  color: var(--color-text);
-}
-
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
-}
-
 nav a {
-  display: inline-block;
-  padding: 0 1rem;
-  border-left: 1px solid var(--color-border);
+  color: #ffefc0;
+  margin: 0 0.5rem;
+  text-decoration: none;
+  font-weight: bold;
 }
-
-nav a:first-of-type {
-  border: 0;
+nav a.router-link-active {
+  text-decoration: underline;
+  color: #ffd966;
 }
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  nav {
-    text-align: left;
-    margin-left: -1rem;
-    font-size: 1rem;
-
-    padding: 1rem 0;
-    margin-top: 1rem;
-  }
+main {
+  background: rgb(233, 221, 152);
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin: 1rem 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #4c6a3b;
 }
 </style>
